@@ -32,42 +32,56 @@ diameter = int(input('\nEnter the diameter\n-the only measurement they give/numb
 area = round(math.pi * (diameter / 2) ** 2, 2)
 
 print(f'\nWonderful! So we gots to half {diameter} and blah blah blah blah blah... \nand you get about {area} square inches of pizza')
-discount = input("""Any discounts? 
-                 \n[y/n]""")
+discount = input("""\nAny discounts? 
+[y/n]""").strip().lower()
 
 if discount == 'y':
-    discount_type = input("""Is it a percentage off? Dollars off? Or by one get one?
-                          \n[percentage/flat/BOGO]:""")
-    orig_price = float(input('Whats the original price?\n'))
-    if discount_type.lower() == 'percentage':
+    discount_type = input("""\nIs it a percentage off? Dollars off? Or by one get one?
+[percentage/flat/BOGO]""").strip().lower()
+    orig_price = float(input('\nWhats the original price?\n'))
+    if discount_type == 'percentage':
         discount = float(input("\nEnter discount percentage -- e.g. 10 for 10% off:\n"))
-        price = orig_price * (1 - (discount / 100))
+        price = round(orig_price * (1 - (discount / 100)), 2)
 
         pizza_per_dollar = round((area / price), 2)
         print(f"""\nOkay, so for a {diameter} inch pizza that is ${price} with {discount}% off, 
-              \nyou get {pizza_per_dollar} square inches of pizza per dollar!""")
+you get {pizza_per_dollar} square inches of pizza per dollar!""")
 
-    elif discount_type.lower == 'flat':
+    elif discount_type == 'flat':
         discount = float(input("\nEnter discount amount:\n"))
-        price = orig_price - discount
+        price = round(orig_price - discount, 2)
 
         pizza_per_dollar = round((area / price), 2)
         print(f"""\nOkay, so for a {diameter} inch pizza that is ${price} with {discount} dollars off, 
-              \nyou get {pizza_per_dollar} square inches of pizza per dollar!""")
+you get {pizza_per_dollar} square inches of pizza per dollar!""")
 
-
-    elif discount_type.lower == 'bogo':
+    elif discount_type == 'bogo':
         buy_number = int(input('How many pizzas do you have to buy?\n'))
         get_number = int(input('How many pizzas do you get at discount price?\n'))
         discount = int(input('Enter discount percentage -- 100 for free:\n'))
-        price = (orig_price * buy_number) + ((orig_price * (1 - (discount / 100))) * get_number)
+        price = round((orig_price * buy_number) + ((orig_price * (1 - (discount / 100))) * get_number), 2)
 
         total_number = buy_number + get_number
         pizza_per_dollar = round(((area * total_number) / price), 2)
-        print(f"""\nOkay, so for {total_number} {diameter} inch pizzas of total price ${price}, 
-              \nwith buy {buy_number} get {get_number} {discount}% off, 
-              \nyou get {pizza_per_dollar} square inches of pizza per dollar!""")
-else:
+        print(f"""\nOkay, so for {total_number}, {diameter} inch pizzas of total price ${price}, 
+with buy {buy_number} get {get_number} {discount}% off, 
+you get {pizza_per_dollar} square inches of pizza per dollar!""")
+
+    else:
+        print('Invalid input, please start over and enter valid input')
+
+elif discount == 'n':
     price = float(input(f'\nSo now how much does it cost?\n'))
     pizza_per_dollar = round((area / price), 2)
-    print(f'\nOkay, so for a {diameter} inch pizza that is ${price}\n you get {pizza_per_dollar} square inches of pizza per dollar!')
+    print(f'\nOkay, so for a {diameter} inch pizza that is ${price}\nyou get {pizza_per_dollar} square inches of pizza per dollar!')
+
+else:
+    print('Invalid input, please start over and enter valid input')
+
+#KNOWN ISSUES
+#In discount_type == flat, discount will always have a decimal as its a float
+#Invalid inputs not handled smoothly for the numbers
+#Code does not look very clean
+#Have not .strip() or help clean input to account for different inputs, dont know how string number to int works
+#NOT FULLY TESTED (core works but not variations of stuffs)
+
